@@ -3,7 +3,8 @@
 **Proyecto:** Automatización QA Junior  
 **Aplicación móvil:** Sauce Labs My Demo App para Android  
 **API:** JSONPlaceholder  
-**Total:** 9 casos; los 9 están automatizados.
+**Mensajería:** Apache Kafka local  
+**Total:** 10 casos; los 10 están automatizados.
 
 | ID | Título | Precondiciones | Pasos | Resultado esperado | Prioridad | ¿Automatizado? |
 |---|---|---|---|---|---|---|
@@ -16,10 +17,11 @@
 | TC-07 | Consultar publicación inexistente | Conexión a Internet; API JSONPlaceholder disponible. | 1. Enviar GET a `/posts/999999`. <br> 2. Revisar estado, Content-Type y cuerpo. | La respuesta tiene estado 404, Content-Type JSON y cuerpo vacío representado como `{}`. | Media | Sí |
 | TC-08 | Validar contrato JSON de una publicación | Conexión a Internet; API JSONPlaceholder disponible. | 1. Enviar GET a `/posts/1`. <br> 2. Validar la respuesta contra el esquema JSON definido. | La respuesta incluye userId e id como enteros y title y body como cadenas; no contiene campos adicionales. | Alta | Sí |
 | TC-09 | Validar tiempo de respuesta de GET | Conexión a Internet; API JSONPlaceholder disponible. | 1. Enviar GET a `/posts/1`. <br> 2. Medir el tiempo de respuesta reportado por Requests. | El estado es 200 y la respuesta llega en menos de 1,5 segundos. | Media | Sí |
+| TC-10 | Publicar y consumir evento en Kafka | Docker Desktop activo; contenedor Kafka `qa-kafka` en ejecución; tópico `qa-events` creado. | 1. Crear un evento con identificador único. <br> 2. Publicarlo en `qa-events`. <br> 3. Consumir el mensaje desde un grupo nuevo. <br> 4. Comparar los campos del evento recibido. | El evento se publica y se consume dentro del tiempo esperado; el JSON recibido coincide con los datos enviados. | Media | Sí |
 
 ## Criterio de priorización
 
 Los flujos de inicio de sesión, navegación al producto y agregar al carrito tienen prioridad alta porque un fallo impediría al usuario entrar, encontrar un producto o completar una acción central de la tienda.  
 La consulta GET, creación POST y validación del contrato también tienen prioridad alta porque comprueban que la API responde con datos utilizables y con la estructura esperada.  
 El caso del usuario bloqueado protege el control de acceso y verifica que la aplicación rechace una cuenta no habilitada.  
-El recurso inexistente y el umbral de latencia tienen prioridad media: validan manejo de errores y rendimiento, pero no bloquean por sí solos los flujos principales.
+El recurso inexistente, el umbral de latencia y la mensajería Kafka tienen prioridad media: validan el manejo de errores, el rendimiento y el intercambio de eventos, sin bloquear por sí solos los flujos principales de la tienda.
