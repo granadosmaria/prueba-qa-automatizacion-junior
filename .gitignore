@@ -1,0 +1,32 @@
+# Entornos y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archivos de configuración local y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+
+# Android y Gradle
+.gradle/
+**/build/
+local.properties/
+
+# Herramientas y dependencias locales
+.idea/
+.vscode/
+node_modules/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Registros
+*.log
