@@ -1,16 +1,27 @@
-import requests
-import time
 import jsonschema
+import os
+import time
 
-BASE_URL = "https://jsonplaceholder.typicode.com"
+import requests
+
+
+BASE_URL = os.getenv(
+    "API_BASE_URL",
+    "https://jsonplaceholder.typicode.com",
+)
 TIMEOUT_SECONDS = 10
 
 
 def test_get_post_returns_200_and_json():
-    response = requests.get(f"{BASE_URL}/posts/1", timeout=TIMEOUT_SECONDS)
+    response = requests.get(
+        f"{BASE_URL}/posts/1",
+        timeout=TIMEOUT_SECONDS,
+    )
 
     assert response.status_code == 200
-    assert response.headers.get("Content-Type", "").startswith("application/json")
+    assert response.headers.get("Content-Type", "").startswith(
+        "application/json"
+    )
 
 
 def test_post_creates_post_with_dynamic_data():
@@ -27,7 +38,9 @@ def test_post_creates_post_with_dynamic_data():
     )
 
     assert response.status_code == 201
-    assert response.headers.get("Content-Type", "").startswith("application/json")
+    assert response.headers.get("Content-Type", "").startswith(
+        "application/json"
+    )
 
     created_post = response.json()
     assert created_post["title"] == payload["title"]
@@ -43,11 +56,17 @@ def test_get_nonexistent_post_returns_404():
     )
 
     assert response.status_code == 404
-    assert response.headers.get("Content-Type", "").startswith("application/json")
+    assert response.headers.get("Content-Type", "").startswith(
+        "application/json"
+    )
     assert response.json() == {}
 
+
 def test_get_post_matches_json_schema():
-    response = requests.get(f"{BASE_URL}/posts/1", timeout=TIMEOUT_SECONDS)
+    response = requests.get(
+        f"{BASE_URL}/posts/1",
+        timeout=TIMEOUT_SECONDS,
+    )
 
     assert response.status_code == 200
 
@@ -63,10 +82,17 @@ def test_get_post_matches_json_schema():
         "additionalProperties": False,
     }
 
-    jsonschema.validate(instance=response.json(), schema=post_schema)
+    jsonschema.validate(
+        instance=response.json(),
+        schema=post_schema,
+    )
+
 
 def test_get_post_response_is_under_1_5_seconds():
-    response = requests.get(f"{BASE_URL}/posts/1", timeout=TIMEOUT_SECONDS)
+    response = requests.get(
+        f"{BASE_URL}/posts/1",
+        timeout=TIMEOUT_SECONDS,
+    )
 
     latency_seconds = response.elapsed.total_seconds()
     print(f"GET /posts/1 latency: {latency_seconds:.3f} seconds")

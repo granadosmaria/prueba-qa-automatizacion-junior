@@ -5,6 +5,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+# Reportes generados
+reports/
+
 # Archivos de configuración local y secretos
 .env
 .env.*
